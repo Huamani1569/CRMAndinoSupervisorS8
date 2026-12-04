@@ -101,4 +101,4 @@ flowchart LR
 <img src="docs/capturas/s30_producto_guardado.jpg" width="200" alt="CRUD de productos" title="CRUD de productos">
 </p>
 
-**1.** Login · **2.** Tablero · **3.** Gráficos · **4.** Equipo · **5.** Clientes (ML) · **6.** Modelos de ML · **7.** Bandeja del agente · **8.** Ticket · **9.** Modo oscuro
+**1.** Login · **2.** Tablero · **3.** Gráficos · **4.** Equipo · **5.** Clientes (ML) · **6.** Modelos de ML · **7.** Bandeja del agente · **8.** Ticket · **9.** Modo oscuro · **10.** Editar producto con foto · **11.** CRUD de productos
