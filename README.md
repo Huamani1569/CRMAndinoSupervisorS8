@@ -1,4 +1,4 @@
-# CRM Andino Perú · App Supervisor (Administrador) 📊
+ · **10.** Editar producto con foto · **11.** CRUD de productos# CRM Andino Perú · App Supervisor (Administrador) 📊
 
 App Android para el **supervisor (administrador)** y los **agentes de servicio**: tablero, aprobaciones, **CRUD de productos con foto**, campañas, clientes y modelos de ML.
 
@@ -62,8 +62,8 @@ flowchart LR
 | Repositorio | Contenido |
 |---|---|
 | [CRMAndinoPortal](https://github.com/Huamani1569/CRMAndinoPortal) | App del cliente |
-| [crmandinovendedors8](https://github.com/Huamani1569/crmandinovendedors8) | App del vendedor (empleado) |
-| [crmandinosupervisors8](https://github.com/Huamani1569/crmandinosupervisors8) | App del supervisor (administrador) y agente |
+| [CRMAndinoVendedorS8](https://github.com/Huamani1569/CRMAndinoVendedorS8) | App del vendedor (empleado) |
+| [CRMAndinoSupervisorS8](https://github.com/Huamani1569/CRMAndinoSupervisorS8) | App del supervisor (administrador) y agente |
 | [CRMAndinoAPI](https://github.com/Huamani1569/CRMAndinoAPI) | API REST Node + Neon, publicada en Render |
 
 ## Cuentas de prueba
@@ -97,6 +97,8 @@ flowchart LR
 <img src="docs/capturas/s24_agente_cola.jpg" width="200" alt="Bandeja del agente" title="Bandeja del agente">
 <img src="docs/capturas/s25_ticket_detalle.jpg" width="200" alt="Ticket" title="Ticket">
 <img src="docs/capturas/s15_panel_oscuro.jpg" width="200" alt="Modo oscuro" title="Modo oscuro">
+<img src="docs/capturas/s29_producto_foto.jpg" width="200" alt="Editar producto con foto" title="Editar producto con foto">
+<img src="docs/capturas/s30_producto_guardado.jpg" width="200" alt="CRUD de productos" title="CRUD de productos">
 </p>
 
 **1.** Login · **2.** Tablero · **3.** Gráficos · **4.** Equipo · **5.** Clientes (ML) · **6.** Modelos de ML · **7.** Bandeja del agente · **8.** Ticket · **9.** Modo oscuro
