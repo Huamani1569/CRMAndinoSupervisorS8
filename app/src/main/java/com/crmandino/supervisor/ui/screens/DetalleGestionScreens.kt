@@ -246,7 +246,16 @@ fun ModelosScreen(vm: GestionViewModel, onAtras: () -> Unit) {
                             Capsula("v${m.version ?: 1}", AzulAndino)
                         }
                         Spacer(Modifier.height(8.dp))
-                        m.metricas.orEmpty().forEach { (k, v) -> FilaDato(k, formatoMetrica(v)) }
+                        m.metricas.orEmpty().forEach { (k, v) ->
+                            if (k == "grupos" && v is Map<*, *>) {
+                                // ML-05: un renglón por segmento (clientes · compras · monto promedio)
+                                v.forEach { (seg, g) ->
+                                    val d = g as? Map<*, *>
+                                    FilaDato(seg.toString().replace('_', ' '),
+                                        "${(d?.get("clientes") as? Number)?.toInt() ?: 0} clientes · ${d?.get("compras")} compras · S/ ${(d?.get("montoPromedio") as? Number)?.toLong() ?: 0}")
+                                }
+                            } else FilaDato(k, formatoMetrica(v))
+                        }
                         FilaDato("Filas de entrenamiento", "${m.filas ?: 0}")
                         FilaDato("Entrenado", Formato.fechaHora(m.entrenadoEn))
                     }
@@ -269,6 +278,7 @@ private fun nombreModelo(n: String?): String = when (n) {
     "CHURN" -> "ML-02 · Riesgo de cancelación"
     "RFM" -> "ML-03 · Valor del cliente (RFM + CLTV)"
     "APRIORI" -> "ML-04 · Recomendaciones (reglas de asociación)"
+    "KMEANS" -> "ML-05 · Segmentación de clientes (K-means)"
     else -> n ?: "Modelo"
 }
 
