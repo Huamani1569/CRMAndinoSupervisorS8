@@ -170,7 +170,7 @@ fun LoginScreen(
                 OutlinedTextField(
                     value = servidor,
                     onValueChange = { servidor = it },
-                    label = { Text("URL de la API (emulador: http://10.0.2.2:3000/)") },
+                    label = { Text("URL de la API (Render; con la laptop: http://10.0.2.2:3000/)") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
                     modifier = Modifier.fillMaxWidth()

@@ -189,6 +189,20 @@ class GestionViewModel(private val repo: GestionRepository, val conectado: State
         }
 
     // ---------- Modelos ML (Semana 14) ----------
+    // ---------- Productos: CRUD del administrador (Semana 16) ----------
+    val productosAdmin = repo.productosAdmin.estado(emptyList())
+    fun refrescarProductosAdmin() = cargar { repo.refrescarProductosAdmin() }
+    suspend fun fotoProducto(id: Int): ByteArray? = repo.fotoProducto(id)
+
+    fun guardarProducto(id: Int?, req: com.crmandino.supervisor.data.remote.dto.ProductoRequest, foto: ByteArray?, alTerminar: () -> Unit) =
+        accion({ p: com.crmandino.supervisor.data.remote.dto.ProductoDto -> if (id == null) "Producto ${p.codigo} creado." else "Producto ${p.codigo} actualizado." }, { alTerminar() }) {
+            repo.guardarProducto(id, req, foto)
+        }
+
+    fun bajaProducto(id: Int, codigo: String?) = accion({ _: Any -> "Producto $codigo dado de baja. Ya no aparece en el catálogo." }) {
+        repo.bajaProducto(id)
+    }
+
     fun entrenar() = accion({ _: Any -> "Modelos reentrenados con los datos actuales." }, { repo.refrescarModelos(); repo.refrescarPanel() }) {
         repo.entrenar()
     }

@@ -23,6 +23,7 @@ import com.crmandino.supervisor.ui.screens.LoginScreen
 import com.crmandino.supervisor.ui.screens.ModelosScreen
 import com.crmandino.supervisor.ui.screens.NotificacionesScreen
 import com.crmandino.supervisor.ui.screens.NuevaCampanaScreen
+import com.crmandino.supervisor.ui.screens.ProductosScreen
 import com.crmandino.supervisor.ui.screens.ResultadosCampanaScreen
 import com.crmandino.supervisor.ui.screens.ServicioSupervisorScreen
 import com.crmandino.supervisor.ui.screens.SplashScreen
@@ -38,7 +39,7 @@ import com.crmandino.supervisor.viewmodel.TareaViewModel
 // Pantallas de la app Supervisor (supervisor comercial y agente de servicio).
 enum class Pantalla {
     SPLASH, LOGIN, PRINCIPAL, AGENTE, HOME, LISTA, SINCRONIZACION,
-    NUEVA_CAMPANA, RESULTADOS, MODELOS, SERVICIO, TICKET, NOTIFICACIONES
+    NUEVA_CAMPANA, RESULTADOS, MODELOS, SERVICIO, TICKET, NOTIFICACIONES, PRODUCTOS
 }
 
 /**
@@ -76,7 +77,7 @@ fun AppNavigation(
             Pantalla.PRINCIPAL -> { pestana = 0; Pantalla.PRINCIPAL }
             Pantalla.LISTA -> Pantalla.HOME
             Pantalla.TICKET -> origenTicket
-            Pantalla.HOME, Pantalla.SINCRONIZACION, Pantalla.SERVICIO, Pantalla.MODELOS -> { pestana = 4; inicio }
+            Pantalla.HOME, Pantalla.SINCRONIZACION, Pantalla.SERVICIO, Pantalla.MODELOS, Pantalla.PRODUCTOS -> { pestana = 4; inicio }
             else -> inicio
         }
     }
@@ -121,6 +122,7 @@ fun AppNavigation(
                 onResultadosCampana = { idAbierto = it; pantalla = Pantalla.RESULTADOS },
                 onServicio = { pantalla = Pantalla.SERVICIO },
                 onModelos = { pantalla = Pantalla.MODELOS },
+                onProductos = { pantalla = Pantalla.PRODUCTOS },
                 onPanelParcial = { pantalla = Pantalla.HOME },
                 onLeadsParcial = { etapaFiltro = null; pantalla = Pantalla.LISTA },
                 onSincronizacion = { pantalla = Pantalla.SINCRONIZACION },
@@ -140,6 +142,7 @@ fun AppNavigation(
             Pantalla.SERVICIO -> ServicioSupervisorScreen(gestionViewModel,
                 onAbrirTicket = { idAbierto = it; origenTicket = Pantalla.SERVICIO; pantalla = Pantalla.TICKET },
                 onAtras = { pestana = 4; pantalla = Pantalla.PRINCIPAL })
+            Pantalla.PRODUCTOS -> ProductosScreen(gestionViewModel, onAtras = { pestana = 4; pantalla = Pantalla.PRINCIPAL })
             Pantalla.MODELOS -> ModelosScreen(gestionViewModel, onAtras = { pestana = 4; pantalla = Pantalla.PRINCIPAL })
             Pantalla.NUEVA_CAMPANA -> NuevaCampanaScreen(gestionViewModel, onAtras = { pestana = 2; pantalla = Pantalla.PRINCIPAL })
             Pantalla.RESULTADOS -> ResultadosCampanaScreen(gestionViewModel, idAbierto, onAtras = { pestana = 2; pantalla = Pantalla.PRINCIPAL })

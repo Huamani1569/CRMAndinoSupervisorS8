@@ -35,9 +35,9 @@ object RetrofitClient {
         // Tiempos de espera cortos: si el servidor no responde, la operación queda PENDIENTE.
         val cliente = OkHttpClient.Builder()
             .addInterceptor(interceptor)
-            .connectTimeout(8, TimeUnit.SECONDS)
-            .readTimeout(15, TimeUnit.SECONDS)
-            .writeTimeout(15, TimeUnit.SECONDS)
+            .connectTimeout(20, TimeUnit.SECONDS)   // Render (plan gratis) tarda ~50 s en despertar
+            .readTimeout(60, TimeUnit.SECONDS)
+            .writeTimeout(40, TimeUnit.SECONDS)
             .build()
 
         return Retrofit.Builder()

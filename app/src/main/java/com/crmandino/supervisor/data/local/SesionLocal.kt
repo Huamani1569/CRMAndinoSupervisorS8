@@ -106,7 +106,7 @@ class SesionLocal(context: Context) {
     }
 
     companion object {
-        const val URL_POR_DEFECTO = "http://10.0.2.2:3000/"
+        const val URL_POR_DEFECTO = "https://crm-andino-api.onrender.com/"
 
         private const val K_BASE_URL = "base_url"
         private const val K_TOKEN = "token"

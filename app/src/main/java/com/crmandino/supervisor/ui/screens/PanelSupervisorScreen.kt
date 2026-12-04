@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.Insights
 import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Percent
+import androidx.compose.material.icons.filled.Inventory2
 import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.SentimentSatisfied
@@ -89,6 +90,7 @@ fun SupervisorPrincipalScreen(
     onResultadosCampana: (Int) -> Unit,
     onServicio: () -> Unit,
     onModelos: () -> Unit,
+    onProductos: () -> Unit,
     onPanelParcial: () -> Unit,
     onLeadsParcial: () -> Unit,
     onSincronizacion: () -> Unit,
@@ -143,7 +145,7 @@ fun SupervisorPrincipalScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     if (pestana == 0) panel(vm, { onPestana(1) }, { onPestana(3) })
-                    else mas(usuario, onServicio, onModelos, onPanelParcial, onLeadsParcial, onSincronizacion, onCerrarSesion)
+                    else mas(usuario, onServicio, onModelos, onProductos, onPanelParcial, onLeadsParcial, onSincronizacion, onCerrarSesion)
                 }
             }
         }
@@ -271,12 +273,14 @@ private fun LazyListScope.mas(
     usuario: UsuarioSesion,
     onServicio: () -> Unit,
     onModelos: () -> Unit,
+    onProductos: () -> Unit,
     onPanelParcial: () -> Unit,
     onLeadsParcial: () -> Unit,
     onSincronizacion: () -> Unit,
     onCerrarSesion: () -> Unit
 ) {
     val opciones = listOf(
+        Triple(Icons.Filled.Inventory2, "Productos (CRUD con foto)", "Crear, editar y dar de baja módulos del catálogo") to onProductos,
         Triple(Icons.Filled.SupportAgent, "Servicio al cliente", "Tickets, cumplimiento de SLA y demanda por hora") to onServicio,
         Triple(Icons.Filled.Psychology, "Modelos de Machine Learning", "Métricas de los 4 modelos y reentrenamiento") to onModelos,
         Triple(Icons.Filled.Dashboard, "Panel de leads (parcial)", "Valor por etapa y tareas por vendedor desde Room") to onPanelParcial,

@@ -150,7 +150,17 @@ data class CampanaDto(
 data class EnvioCampanaResponse(val clientes: Int?, val envios: Int?, val duplicada: Boolean?)
 data class CanalResultadoDto(val canal: String?, val enviados: Int?, val respuestas: Int?, val tasaRespuesta: Double?)
 data class ResultadosCampanaDto(val dato: CampanaDto?, val porCanal: List<CanalResultadoDto>?)
-data class ProductoDto(val id: Int, val codigo: String?, val nombre: String?, val categoria: String?, val precio: Double?)
+data class ProductoDto(
+    val id: Int, val codigo: String?, val nombre: String?, val categoria: String?, val precio: Double?,
+    val margenPct: Double? = null, val descripcion: String? = null, val activo: Boolean? = true,
+    val tieneFoto: Boolean? = false, val actualizadoEn: String? = null
+)
+
+// CRUD de productos (Semana 16): lo que envía el supervisor al crear o editar
+data class ProductoRequest(
+    val codigo: String, val nombre: String, val categoria: String, val precio: Double,
+    val margenPct: Double, val descripcion: String?, val activo: Boolean = true
+)
 
 // ---------- Tarea de retención (RF-S11) ----------
 data class RetencionRequest(val uuid: String, val clienteId: Int, val vendedorId: Int?, val descripcion: String, val fechaLimite: String)

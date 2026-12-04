@@ -106,6 +106,25 @@ interface ApiService {
     @PUT("api/cotizaciones/{id}/aprobacion")
     suspend fun aprobar(@Header("X-Operacion-UUID") op: String, @Path("id") id: Int, @Body body: AprobacionRequest): Response<DatoResponse<CotizacionDto>>
 
+    // ---------- Productos: CRUD del administrador (Semana 16) ----------
+    @GET("api/productos")
+    suspend fun productosTodos(@Query("todos") todos: Int = 1): Response<ListaResponse<ProductoDto>>
+
+    @POST("api/productos")
+    suspend fun crearProducto(@Header("X-Operacion-UUID") op: String, @Body body: ProductoRequest): Response<DatoResponse<ProductoDto>>
+
+    @PUT("api/productos/{id}")
+    suspend fun editarProducto(@Header("X-Operacion-UUID") op: String, @Path("id") id: Int, @Body body: ProductoRequest): Response<DatoResponse<ProductoDto>>
+
+    @DELETE("api/productos/{id}")
+    suspend fun bajaProducto(@Header("X-Operacion-UUID") op: String, @Path("id") id: Int): Response<DatoResponse<ProductoDto>>
+
+    @POST("api/productos/{id}/foto")
+    suspend fun subirFotoProducto(@Path("id") id: Int, @Body foto: okhttp3.RequestBody): Response<JsonObject>
+
+    @GET("api/productos/{id}/foto")
+    suspend fun fotoProducto(@Path("id") id: Int): Response<ResponseBody>
+
     // ---------- Campañas ----------
     @GET("api/campanas")
     suspend fun campanas(): Response<ListaResponse<CampanaDto>>

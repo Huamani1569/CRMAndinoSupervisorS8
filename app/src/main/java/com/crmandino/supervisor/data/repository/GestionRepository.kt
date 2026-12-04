@@ -2,6 +2,8 @@ package com.crmandino.supervisor.data.repository
 
 import android.content.Context
 import com.crmandino.supervisor.data.local.AppDatabase
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.RequestBody.Companion.toRequestBody
 import com.crmandino.supervisor.data.local.SesionLocal
 import com.crmandino.supervisor.data.local.entities.CacheEntity
 import com.crmandino.supervisor.data.remote.api.ApiService
@@ -173,4 +175,34 @@ class GestionRepository(
 
     suspend fun cambiarEstadoTicket(t: TicketDto, estado: String, solucion: String?, nota: String?) =
         llamarApi { api.cambiarEstadoTicket(op(), t.id, EstadoTicketRequest(estado, solucion, nota, t.version)) }
+
+    // ---------- Productos: CRUD del administrador (Semana 16) ----------
+    val productosAdmin: Flow<List<ProductoDto>> = observar<List<ProductoDto>>("productos_admin").map { it.orEmpty() }
+
+    suspend fun refrescarProductosAdmin(): String? = traer("productos_admin", { api.productosTodos() }, { it.datos.orEmpty() })
+
+    // Crea o edita el producto y, si hay foto nueva, la sube (JPEG comprimido en el celular).
+    suspend fun guardarProducto(id: Int?, req: com.crmandino.supervisor.data.remote.dto.ProductoRequest, foto: ByteArray?): Resultado<ProductoDto> {
+        val r = llamarApi { if (id == null) api.crearProducto(op(), req) else api.editarProducto(op(), id, req) }
+        if (r !is Resultado.Ok) return r as Resultado.Error
+        val producto = r.dato.dato ?: return Resultado.Error("Respuesta vacía del servidor.")
+        if (foto != null) {
+            val cuerpo = foto.toRequestBody("image/jpeg".toMediaType())
+            val f = llamarApi { api.subirFotoProducto(producto.id, cuerpo) }
+            if (f is Resultado.Error) return Resultado.Error("Se guardó el producto, pero no la foto: ${f.mensaje}")
+        }
+        refrescarProductosAdmin()
+        return Resultado.Ok(producto)
+    }
+
+    suspend fun bajaProducto(id: Int): Resultado<Any> {
+        val r = llamarApi { api.bajaProducto(op(), id) }
+        if (r is Resultado.Ok) refrescarProductosAdmin()
+        return r
+    }
+
+    suspend fun fotoProducto(id: Int): ByteArray? = try {
+        val r = api.fotoProducto(id)
+        if (r.isSuccessful) r.body()?.bytes() else null
+    } catch (e: IOException) { null }
 }
