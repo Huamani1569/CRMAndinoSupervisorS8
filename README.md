@@ -1,4 +1,4 @@
- · **10.** Editar producto con foto · **11.** CRUD de productos# CRM Andino Perú · App Supervisor (Administrador) 📊
+# CRM Andino Perú · App Supervisor (Administrador) 📊
 
 App Android para el **supervisor (administrador)** y los **agentes de servicio**: tablero, aprobaciones, **CRUD de productos con foto**, campañas, clientes y modelos de ML.
 
